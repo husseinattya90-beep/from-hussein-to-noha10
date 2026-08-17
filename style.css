@@ -1,0 +1,1862 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #08090d;
+  color: #f3f0e8;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+#grain {
+  position: fixed;
+  inset: 0;
+
+  pointer-events: none;
+
+  z-index: 20;
+
+  opacity: 0.055;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+
+#flash {
+  position: fixed;
+  inset: 0;
+
+  background: #fff;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  z-index: 50;
+}
+
+
+#toast {
+  position: fixed;
+
+  left: 50%;
+  top: 24px;
+
+  transform:
+    translateX(-50%)
+    translateY(-20px);
+
+  padding: 10px 16px;
+
+  border: 1px solid #ffffff22;
+
+  background: #11141d;
+
+  z-index: 60;
+
+  opacity: 0;
+
+  transition: 0.3s;
+
+  font:
+    12px "DM Mono",
+    monospace;
+
+  letter-spacing: 0.08em;
+}
+
+
+.toast-show {
+  opacity: 1 !important;
+
+  transform:
+    translateX(-50%)
+    translateY(0) !important;
+}
+
+
+#app {
+  min-height: 100vh;
+}
+
+
+/* =========================================
+   SCREENS
+========================================= */
+
+.screen {
+  display: none;
+
+  min-height: 100vh;
+
+  width: 100%;
+
+  max-width: 760px;
+
+  margin: auto;
+
+  padding:
+    clamp(28px, 7vw, 70px)
+    clamp(20px, 6vw, 54px);
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+
+.screen.active {
+  display: flex;
+
+  flex-direction: column;
+
+  animation:
+    appear 0.55s ease;
+}
+
+
+/* =========================================
+   TEXT
+========================================= */
+
+.classified,
+.case-number,
+.topbar,
+.game-label,
+label,
+.branch-label {
+  font:
+    11px "DM Mono",
+    monospace;
+
+  letter-spacing: 0.16em;
+}
+
+
+.classified {
+  color: #9fa4b5;
+
+  margin-bottom: 26px;
+}
+
+
+.case-number {
+  color: #71788a;
+}
+
+
+.case-number span {
+  color: #e7e0cf;
+}
+
+
+h1,
+h2 {
+  font-weight: 700;
+
+  line-height: 0.94;
+
+  letter-spacing: -0.045em;
+
+  margin: 0;
+}
+
+
+h1 {
+  font-size:
+    clamp(42px, 10vw, 78px);
+}
+
+
+h2 {
+  font-size:
+    clamp(42px, 9vw, 72px);
+}
+
+
+h1 span,
+h2 span {
+  color: #d5a94f;
+}
+
+
+.lead {
+  max-width: 500px;
+
+  color: #a7aab5;
+
+  font-size: 17px;
+
+  line-height: 1.6;
+
+  margin:
+    25px 0
+    30px;
+}
+
+
+.tiny {
+  color: #5f6472;
+
+  font:
+    10px "DM Mono",
+    monospace;
+
+  margin-top: 14px;
+}
+
+
+.narrative {
+  color: #999eaa;
+
+  line-height: 1.6;
+
+  margin:
+    0 0
+    25px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.primary,
+.secondary {
+  border: 0;
+
+  cursor: pointer;
+
+  padding:
+    17px
+    19px;
+
+  letter-spacing: 0.08em;
+
+  font-weight: 700;
+
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    border-color 0.2s;
+}
+
+
+.primary {
+  background: #d5a94f;
+
+  color: #111;
+}
+
+
+.primary:hover {
+  transform: translateY(-2px);
+
+  background: #e4bb65;
+}
+
+
+.primary span {
+  float: right;
+}
+
+
+.secondary {
+  background: transparent;
+
+  border:
+    1px solid #3b3f4c;
+
+  color: #ddd;
+}
+
+
+.secondary:hover {
+  border-color: #d5a94f;
+}
+
+
+/* =========================================
+   START
+========================================= */
+
+.hero-icon {
+  font-size: 72px;
+
+  margin:
+    clamp(30px, 10vh, 100px)
+    0
+    24px;
+
+  filter: grayscale(0.3);
+}
+
+
+.status-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  border-top:
+    1px solid #252936;
+
+  border-bottom:
+    1px solid #252936;
+
+  padding: 14px 0;
+
+  margin-bottom: 30px;
+
+  font:
+    11px "DM Mono",
+    monospace;
+
+  letter-spacing: 0.12em;
+}
+
+
+.status-row b {
+  color: #e06b5d;
+}
+
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+  display: flex;
+
+  justify-content: space-between;
+
+  color: #656b7b;
+
+  margin-bottom: 44px;
+}
+
+
+.stamp {
+  align-self: flex-end;
+
+  border:
+    1px solid #a64f48;
+
+  color: #d96a60;
+
+  padding:
+    8px
+    10px;
+
+  transform: rotate(-5deg);
+
+  font:
+    11px "DM Mono",
+    monospace;
+
+  margin-bottom: 25px;
+}
+
+
+/* =========================================
+   FILE CARD
+========================================= */
+
+.file-card {
+  display: flex;
+
+  gap: 20px;
+
+  padding: 20px;
+
+  border:
+    1px solid #292d38;
+
+  background: #10121a;
+
+  box-shadow:
+    10px 10px 0 #050609;
+
+  margin-bottom: 30px;
+}
+
+
+.file-photo {
+  width: 82px;
+  height: 104px;
+
+  display: grid;
+
+  place-items: center;
+
+  background: #d5a94f;
+
+  color: #111;
+
+  font-size: 45px;
+
+  font-weight: 700;
+
+  flex: none;
+}
+
+
+.file-card p {
+  font:
+    12px/1.65 "DM Mono",
+    monospace;
+
+  color: #bbbfc8;
+
+  margin:
+    0 0
+    8px;
+}
+
+
+.file-card label {
+  font-size: 9px;
+
+  color: #6e7483;
+
+  display: block;
+}
+
+
+/* =========================================
+   CHAT
+========================================= */
+
+.chat {
+  border-left:
+    2px solid #2e3441;
+
+  padding:
+    10px 0
+    10px 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+
+.bubble {
+  padding:
+    13px
+    16px;
+
+  border:
+    1px solid #2b303c;
+
+  background: #11141c;
+
+  width: max-content;
+
+  max-width: 90%;
+
+  font-size: 16px;
+}
+
+
+.system {
+  color: #d5a94f;
+
+  font:
+    11px "DM Mono",
+    monospace;
+}
+
+
+.system.danger {
+  color: #e06b5d;
+}
+
+
+/* =========================================
+   SUSPECTS
+========================================= */
+
+.suspects {
+  display: grid;
+
+  gap: 12px;
+}
+
+
+.suspect {
+  cursor: pointer;
+
+  text-align: left;
+
+  background: #10121a;
+
+  border:
+    1px solid #2a2e3a;
+
+  padding: 17px;
+
+  display: grid;
+
+  grid-template-columns:
+    32px
+    42px
+    1fr;
+
+  align-items: center;
+
+  gap: 10px;
+
+  transition: 0.2s;
+}
+
+
+.suspect:hover {
+  border-color: #d5a94f;
+
+  transform:
+    translateX(4px);
+}
+
+
+.suspect strong {
+  font:
+    10px "DM Mono",
+    monospace;
+
+  color: #656b7b;
+}
+
+
+.suspect .emoji {
+  font-size: 27px;
+}
+
+
+.suspect b {
+  font-size: 14px;
+}
+
+
+.suspect small {
+  grid-column: 2 / 4;
+
+  color: #6f7481;
+
+  font:
+    9px "DM Mono",
+    monospace;
+
+  letter-spacing: 0.1em;
+}
+
+
+.result-box {
+  min-height: 48px;
+
+  color: #d5a94f;
+
+  font:
+    12px/1.6 "DM Mono",
+    monospace;
+
+  margin-top: 15px;
+}
+
+
+/* =========================================
+   DARK ROOM
+========================================= */
+
+.dark-room {
+  height: 360px;
+
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      #191c27,
+      #050609 62%
+    );
+
+  border:
+    1px solid #262b37;
+
+  position: relative;
+
+  overflow: hidden;
+
+  cursor: none;
+
+  margin-bottom: 15px;
+}
+
+
+.flashlight {
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #fff9d2 0,
+      #fff8c61e 35%,
+      transparent 68%
+    );
+
+  transform:
+    translate(-50%, -50%);
+
+  pointer-events: none;
+
+  mix-blend-mode: screen;
+
+  z-index: 3;
+}
+
+
+.clue,
+.real-clue {
+  position: absolute;
+
+  z-index: 2;
+
+  font-size: 30px;
+
+  opacity: 0.12;
+
+  filter: grayscale(1);
+
+  border: 0;
+
+  background: none;
+}
+
+
+.clue1 {
+  left: 18%;
+  top: 23%;
+}
+
+
+.clue2 {
+  right: 18%;
+  top: 35%;
+}
+
+
+.clue3 {
+  left: 40%;
+  bottom: 18%;
+}
+
+
+.clue4 {
+  right: 31%;
+  bottom: 28%;
+}
+
+
+.real-clue {
+  left: 67%;
+  top: 15%;
+
+  font-size: 38px;
+
+  cursor: pointer;
+}
+
+
+.search-status {
+  font:
+    11px "DM Mono",
+    monospace;
+
+  color: #777d8a;
+
+  margin-bottom: 20px;
+}
+
+
+.search-status b {
+  color: #d5a94f;
+}
+
+
+.hidden {
+  display: none !important;
+}
+
+
+/* =========================================
+   TWIST
+========================================= */
+
+.twist {
+  text-align: center;
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+
+.warning {
+  font:
+    11px "DM Mono",
+    monospace;
+
+  color: #d96a60;
+
+  letter-spacing: 0.2em;
+
+  border:
+    1px solid #6c3934;
+
+  padding:
+    8px
+    12px;
+
+  margin-bottom: 25px;
+}
+
+
+.big-question {
+  font-size: 100px;
+
+  line-height: 1;
+
+  color: #d5a94f;
+}
+
+
+.twist h2 {
+  font-size:
+    clamp(36px, 8vw, 62px);
+}
+
+
+.twist > p {
+  font-size: 23px;
+
+  color: #d5d1c8;
+}
+
+
+.divider {
+  width: 100%;
+
+  max-width: 300px;
+
+  height: 1px;
+
+  background: #2b2f39;
+
+  margin: 25px;
+}
+
+
+.twist .small {
+  font-size: 14px;
+
+  color: #858a96;
+}
+
+
+/* =========================================
+   MOOD METER
+========================================= */
+
+.meter-wrap {
+  margin-bottom: 30px;
+}
+
+
+.meter-wrap > div:first-child {
+  display: flex;
+
+  justify-content: space-between;
+
+  font:
+    11px "DM Mono",
+    monospace;
+
+  color: #777d8a;
+
+  margin-bottom: 9px;
+}
+
+
+.meter-wrap b {
+  color: #d5a94f;
+}
+
+
+.meter {
+  height: 7px;
+
+  background: #1b1e27;
+
+  overflow: hidden;
+}
+
+
+.meter i {
+  display: block;
+
+  height: 100%;
+
+  width: 0;
+
+  background: #d5a94f;
+
+  transition: width 0.35s;
+}
+
+
+/* =========================================
+   GAMES
+========================================= */
+
+.game {
+  display: none;
+}
+
+
+.game.active-game {
+  display: block;
+}
+
+
+.game-label {
+  color: #656b7b;
+
+  margin-bottom: 12px;
+}
+
+
+.game h2 {
+  font-size:
+    clamp(34px, 8vw, 58px);
+
+  margin-bottom: 12px;
+}
+
+
+.game > p {
+  color: #888e9b;
+
+  font-size: 14px;
+}
+
+
+/* Catch */
+
+.catch-zone {
+  height: 290px;
+
+  border:
+    1px solid #272b36;
+
+  background: #0d0f15;
+
+  position: relative;
+
+  overflow: hidden;
+
+  margin: 20px 0;
+}
+
+
+.target {
+  position: absolute;
+
+  border: 0;
+
+  background: none;
+
+  cursor: pointer;
+
+  font-size: 30px;
+
+  animation:
+    float 1.2s
+    ease-in-out
+    infinite
+    alternate;
+}
+
+
+.target.bad {
+  font-size: 26px;
+}
+
+
+.score {
+  font:
+    11px "DM Mono",
+    monospace !important;
+
+  color: #d5a94f !important;
+}
+
+
+/* Don't Press */
+
+.button-stage {
+  height: 280px;
+
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+}
+
+
+.button-stage button {
+  border:
+    1px solid #6b3532;
+
+  background: #241312;
+
+  color: #e76e63;
+
+  padding:
+    18px
+    25px;
+
+  cursor: pointer;
+
+  transition: 0.15s;
+}
+
+
+.button-message {
+  text-align: center;
+
+  color: #d5a94f;
+
+  min-height: 30px;
+
+  font:
+    12px "DM Mono",
+    monospace;
+}
+
+
+/* Generator */
+
+.levers {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 8px;
+
+  margin:
+    22px 0;
+}
+
+
+.levers button {
+  background: #11141c;
+
+  border:
+    1px solid #292e3a;
+
+  padding: 15px 5px;
+
+  cursor: pointer;
+}
+
+
+.levers button.selected {
+  border-color: #d5a94f;
+
+  background: #1b1913;
+}
+
+
+.levers span {
+  display: block;
+
+  font:
+    10px "DM Mono",
+    monospace;
+
+  margin-top: 7px;
+}
+
+
+.machine {
+  border:
+    1px solid #303541;
+
+  background: #0e1118;
+
+  min-height: 130px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+}
+
+
+.machine-light {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: #555;
+
+  box-shadow:
+    0 0 0 5px #222;
+}
+
+
+.machine b {
+  font:
+    11px "DM Mono",
+    monospace;
+}
+
+
+.machine small {
+  color: #777d8a;
+}
+
+
+/* =========================================
+   ORIGINAL FINAL
+========================================= */
+
+.case-closed {
+  font:
+    11px "DM Mono",
+    monospace;
+
+  color: #70b77e;
+
+  letter-spacing: 0.25em;
+
+  border:
+    1px solid #355b3e;
+
+  padding:
+    10px
+    14px;
+
+  align-self: center;
+
+  margin-bottom: 35px;
+}
+
+
+.check {
+  width: 80px;
+  height: 80px;
+
+  border:
+    2px solid #70b77e;
+
+  border-radius: 50%;
+
+  color: #70b77e;
+
+  display: grid;
+
+  place-items: center;
+
+  font-size: 42px;
+
+  margin:
+    0 auto
+    30px;
+}
+
+
+#screen-final {
+  text-align: center;
+
+  justify-content: center;
+}
+
+
+#screen-final h1 {
+  font-size:
+    clamp(38px, 9vw, 70px);
+}
+
+
+.final-line {
+  font-size: 18px;
+
+  color: #a5a9b3;
+
+  margin:
+    28px 0;
+}
+
+
+.final-line b {
+  color: #d5a94f;
+}
+
+
+.final-note {
+  border-top:
+    1px solid #252a35;
+
+  border-bottom:
+    1px solid #252a35;
+
+  padding: 20px;
+
+  margin:
+    0 auto
+    30px;
+
+  max-width: 350px;
+
+  color: #9b9faa;
+
+  line-height: 1.4;
+}
+
+
+.final-note p {
+  margin: 4px;
+}
+
+
+/* =========================================
+   BRANCH SCREENS
+========================================= */
+
+.branch-screen {
+  justify-content: center;
+
+  text-align: center;
+}
+
+
+.branch-top {
+  display: flex;
+
+  justify-content: space-between;
+
+  color: #656b7b;
+
+  font:
+    10px "DM Mono",
+    monospace;
+
+  letter-spacing: 0.1em;
+
+  margin-bottom: auto;
+}
+
+
+.branch-label {
+  color: #d5a94f;
+
+  margin-bottom: 25px;
+}
+
+
+.branch-text {
+  color: #8f95a2;
+
+  font-size: 18px;
+
+  line-height: 1.6;
+
+  margin:
+    20px auto
+    35px;
+
+  max-width: 450px;
+}
+
+
+.arrest-animation {
+  font-size: 80px;
+
+  margin:
+    auto
+    0
+    25px;
+
+  animation:
+    pulse 1.2s infinite;
+}
+
+
+.evidence-big {
+  font-size: 80px;
+
+  margin:
+    10px
+    0
+    25px;
+
+  animation:
+    float 1.5s ease-in-out infinite alternate;
+}
+
+
+#screen-arrest-evidence h2 {
+  font-size:
+    clamp(38px, 8vw, 62px);
+}
+
+
+.evidence-card {
+  max-width: 420px;
+
+  margin:
+    20px auto
+    35px;
+
+  padding: 20px;
+
+  background: #11141b;
+
+  border:
+    1px solid #353946;
+
+  text-align: left;
+}
+
+
+.evidence-card div {
+  color: #656b7b;
+
+  font:
+    9px "DM Mono",
+    monospace;
+
+  letter-spacing: 0.14em;
+
+  margin-bottom: 10px;
+}
+
+
+.evidence-card b {
+  display: block;
+
+  color: #d5a94f;
+
+  font-size: 18px;
+
+  margin-bottom: 10px;
+}
+
+
+.evidence-card small {
+  color: #7d8390;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   COMFORT SCREEN
+========================================= */
+
+.comfort-screen {
+  text-align: center;
+
+  justify-content: center;
+}
+
+
+.soft-symbol {
+  font-size: 70px;
+
+  color: #d5a94f;
+
+  margin-bottom: 20px;
+
+  animation:
+    softPulse 2s infinite;
+}
+
+
+.comfort-screen h2 {
+  font-size:
+    clamp(42px, 9vw, 68px);
+}
+
+
+.comfort-text {
+  max-width: 470px;
+
+  margin:
+    30px auto;
+
+  color: #9ca0ab;
+
+  font-size: 16px;
+
+  line-height: 1.8;
+}
+
+
+.comfort-text p {
+  margin: 9px 0;
+}
+
+
+.comfort-divider {
+  width: 80px;
+
+  height: 1px;
+
+  background: #3b3e49;
+
+  margin:
+    10px auto
+    28px;
+}
+
+
+.safe-message {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  color: #d5d0c4;
+
+  line-height: 1.5;
+
+  margin-bottom: 35px;
+}
+
+
+.safe-message strong:last-child {
+  color: #d5a94f;
+}
+
+
+/* =========================================
+   LAST FILE
+========================================= */
+
+.last-file-screen {
+  justify-content: center;
+
+  text-align: center;
+}
+
+
+.last-file {
+  padding:
+    28px
+    22px;
+
+  border:
+    1px solid #343844;
+
+  background: #0f1118;
+
+  box-shadow:
+    10px 10px 0 #040507;
+}
+
+
+.file-mark {
+  font-size: 55px;
+
+  color: #d5a94f;
+
+  margin: 15px;
+}
+
+
+.last-file h2 {
+  font-size:
+    clamp(40px, 9vw, 65px);
+}
+
+
+.last-message {
+  max-width: 450px;
+
+  margin:
+    30px auto;
+
+  color: #9da1ad;
+
+  line-height: 1.8;
+
+  font-size: 15px;
+}
+
+
+.last-message p {
+  margin:
+    0 0
+    13px;
+}
+
+
+.goodnight {
+  font-size: 20px;
+
+  color: #d5a94f;
+
+  margin:
+    25px 0
+    30px;
+}
+
+
+/* =========================================
+   RELEASE
+========================================= */
+
+.release-screen {
+  text-align: center;
+
+  justify-content: center;
+}
+
+
+.release-symbol {
+  font-size: 75px;
+
+  margin-bottom: 20px;
+
+  animation:
+    float 1.8s ease-in-out infinite alternate;
+}
+
+
+.release-screen h2 {
+  font-size:
+    clamp(42px, 9vw, 70px);
+}
+
+
+.glitch-box {
+  border:
+    1px solid #6a4930;
+
+  background: #15130f;
+
+  padding: 16px;
+
+  max-width: 420px;
+
+  margin:
+    10px auto
+    20px;
+
+  font:
+    11px "DM Mono",
+    monospace;
+
+  color: #777d88;
+}
+
+
+.glitch-box b {
+  color: #d96a60;
+}
+
+
+.release-description {
+  color: #969ba6;
+
+  margin-bottom: 30px;
+}
+
+
+/* =========================================
+   SIGNAL
+========================================= */
+
+.signal-screen {
+  text-align: center;
+
+  justify-content: center;
+}
+
+
+.signal {
+  width: 110px;
+  height: 110px;
+
+  margin:
+    0 auto
+    30px;
+
+  border:
+    1px solid #d5a94f;
+
+  border-radius: 50%;
+
+  display: grid;
+
+  place-items: center;
+
+  color: #d5a94f;
+
+  font-size: 50px;
+
+  box-shadow:
+    0 0 50px #d5a94f22;
+
+  animation:
+    signalPulse 2s infinite;
+}
+
+
+.signal-screen h2 {
+  font-size:
+    clamp(40px, 9vw, 68px);
+}
+
+
+.signal-text {
+  color: #aaaeb7;
+
+  font-size: 18px;
+
+  line-height: 1.6;
+
+  max-width: 480px;
+
+  margin:
+    25px auto;
+}
+
+
+.signal-line {
+  height: 1px;
+
+  width: 120px;
+
+  background: #3c3f49;
+
+  margin:
+    30px auto;
+}
+
+
+.signal-small {
+  color: #777d88;
+
+  font-size: 13px;
+
+  margin-bottom: 35px;
+}
+
+
+/* =========================================
+   RELEASE FINAL
+========================================= */
+
+.release-final {
+  text-align: center;
+
+  justify-content: center;
+}
+
+
+.release-final h1 {
+  font-size:
+    clamp(45px, 10vw, 78px);
+}
+
+
+.release-final-text {
+  color: #a0a4af;
+
+  max-width: 430px;
+
+  margin:
+    30px auto;
+
+  font-size: 17px;
+
+  line-height: 1.7;
+}
+
+
+.heart {
+  font-size: 55px;
+
+  margin:
+    25px 0;
+
+  animation:
+    heartBeat 1.5s infinite;
+}
+
+
+.tiny-final {
+  font:
+    10px "DM Mono",
+    monospace;
+
+  letter-spacing: 0.15em;
+
+  color: #646a76;
+}
+
+
+/* =========================================
+   STARS
+========================================= */
+
+.final-stars {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(
+      #d5a94f 1px,
+      transparent 1px
+    );
+
+  background-size:
+    70px 70px;
+
+  opacity: 0.13;
+
+  animation:
+    drift 10s linear infinite;
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes appear {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: none;
+  }
+
+}
+
+
+@keyframes float {
+
+  from {
+    transform:
+      translateY(-5px)
+      rotate(-3deg);
+  }
+
+  to {
+    transform:
+      translateY(5px)
+      rotate(3deg);
+  }
+
+}
+
+
+@keyframes drift {
+
+  from {
+    transform:
+      translate(0, 0);
+  }
+
+  to {
+    transform:
+      translate(70px, 70px);
+  }
+
+}
+
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+
+}
+
+
+@keyframes softPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: .7;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+
+}
+
+
+@keyframes signalPulse {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px #d5a94f11;
+  }
+
+  50% {
+    box-shadow:
+      0 0 70px #d5a94f55;
+  }
+
+}
+
+
+@keyframes heartBeat {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.18);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+
+  .screen {
+    padding:
+      25px
+      18px;
+  }
+
+
+  .file-card {
+    gap: 12px;
+  }
+
+
+  .file-photo {
+    width: 65px;
+
+    height: 88px;
+  }
+
+
+  .dark-room {
+    height: 320px;
+  }
+
+
+  .levers {
+    gap: 5px;
+  }
+
+
+  .levers button {
+    font-size: 20px;
+  }
+
+
+  .levers span {
+    font-size: 8px;
+  }
+
+
+  .suspect {
+    grid-template-columns:
+      25px
+      35px
+      1fr;
+  }
+
+
+  .suspect b {
+    font-size: 12px;
+  }
+
+
+  .branch-top {
+    font-size: 8px;
+  }
+
+
+  .evidence-card {
+    text-align: center;
+  }
+
+}

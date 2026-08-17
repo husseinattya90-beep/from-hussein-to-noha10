@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
+  <meta name="theme-color" content="#08090d">
+
+  <title>The Case of the Missing Mood</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- MUSIC -->
+  <audio id="background-music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="grain"></div>
+  <div id="flash"></div>
+  <div id="toast"></div>
+
+  <main id="app">
+
+    <!-- =========================
+         START
+    ========================== -->
+
+    <section class="screen active" id="screen-start">
+
+      <div class="classified">
+        CONFIDENTIAL // MOOD DIVISION
+      </div>
+
+      <div class="case-number">
+        CASE FILE <span>#0817</span>
+      </div>
+
+      <div class="hero-icon">
+        🕵️‍♀️
+      </div>
+
+      <h1>
+        THE CASE OF<br>
+        <span>THE MISSING MOOD</span>
+      </h1>
+
+      <p class="lead">
+        A certain person's good mood has mysteriously disappeared.
+      </p>
+
+      <div class="status-row">
+        <span>STATUS</span>
+        <b>UNSOLVED</b>
+      </div>
+
+      <button class="primary" id="start-investigation">
+        START INVESTIGATION
+        <span>→</span>
+      </button>
+
+      <p class="tiny">
+        No pressure. No serious detective work required.
+      </p>
+
+    </section>
+
+
+    <!-- =========================
+         VICTIM
+    ========================== -->
+
+    <section class="screen" id="screen-victim">
+
+      <div class="topbar">
+        <span>CASE #0817</span>
+        <span>01 / 06</span>
+      </div>
+
+      <div class="stamp">
+        CONFIDENTIAL
+      </div>
+
+      <h2>
+        SCENE 01<br>
+        <span>THE VICTIM</span>
+      </h2>
+
+      <div class="file-card">
+
+        <div class="file-photo">
+          S
+        </div>
+
+        <div>
+
+          <p>
+            <label>SUBJECT</label>
+            SHAILA
+          </p>
+
+          <p>
+            <label>LAST KNOWN MOOD</label>
+            Fine-ish
+          </p>
+
+          <p>
+            <label>CURRENT MOOD</label>
+            Classified
+          </p>
+
+          <p>
+            <label>LOCATION</label>
+            Somewhere between<br>
+            "I'm fine" and "don't ask."
+          </p>
+
+        </div>
+
+      </div>
+
+      <p class="narrative">
+        Investigators believe the mood didn't disappear by itself.
+      </p>
+
+      <button class="primary" data-next="messages">
+        EXAMINE THE EVIDENCE
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         MESSAGE BOARD
+    ========================== -->
+
+    <section class="screen" id="screen-messages">
+
+      <div class="topbar">
+        <span>EVIDENCE #01</span>
+        <span>02 / 06</span>
+      </div>
+
+      <h2>
+        THE MESSAGE<br>
+        <span>BOARD</span>
+      </h2>
+
+      <div class="chat">
+
+        <div class="bubble left">
+          I'm fine.
+        </div>
+
+        <div class="system">
+          ⚠ SUSPICIOUS
+        </div>
+
+        <div class="bubble left">
+          Nothing.
+        </div>
+
+        <div class="system">
+          ⚠ EXTREMELY SUSPICIOUS
+        </div>
+
+        <div class="bubble left">
+          It's okay.
+        </div>
+
+        <div class="system danger">
+          🚨 THIS IS NOT OKAY.
+        </div>
+
+      </div>
+
+      <p class="narrative">
+        Someone is clearly hiding something.
+      </p>
+
+      <button class="primary" data-next="suspects">
+        NEXT CLUE
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         SUSPECTS
+    ========================== -->
+
+    <section class="screen" id="screen-suspects">
+
+      <div class="topbar">
+        <span>EVIDENCE #02</span>
+        <span>03 / 06</span>
+      </div>
+
+      <h2>
+        THE<br>
+        <span>SUSPECTS</span>
+      </h2>
+
+      <p class="narrative">
+        One of these may have taken the mood.
+      </p>
+
+      <div class="suspects">
+
+        <button class="suspect" data-suspect="overthinking">
+
+          <strong>01</strong>
+
+          <span class="emoji">
+            🧠
+          </span>
+
+          <b>
+            OVERTHINKING
+          </b>
+
+          <small>
+            THREAT LEVEL 98%
+          </small>
+
+        </button>
+
+
+        <button class="suspect" data-suspect="badmood">
+
+          <strong>02</strong>
+
+          <span class="emoji">
+            😐
+          </span>
+
+          <b>
+            BAD MOOD
+          </b>
+
+          <small>
+            THREAT LEVEL 76%
+          </small>
+
+        </button>
+
+
+        <button class="suspect" data-suspect="conversation">
+
+          <strong>03</strong>
+
+          <span class="emoji">
+            💬
+          </span>
+
+          <b>
+            THAT ONE CONVERSATION
+          </b>
+
+          <small>
+            THREAT LEVEL CLASSIFIED
+          </small>
+
+        </button>
+
+      </div>
+
+      <div id="suspect-result" class="result-box"></div>
+
+    </section>
+
+
+    <!-- =========================
+         SEARCH
+    ========================== -->
+
+    <section class="screen" id="screen-search">
+
+      <div class="topbar">
+        <span>EVIDENCE #03</span>
+        <span>04 / 06</span>
+      </div>
+
+      <h2>
+        THE<br>
+        <span>HIDDEN CLUE</span>
+      </h2>
+
+      <p class="narrative">
+        Move the flashlight. Find the evidence.
+      </p>
+
+      <div class="dark-room" id="dark-room">
+
+        <div class="clue clue1">
+          🍫
+        </div>
+
+        <div class="clue clue2">
+          🐈
+        </div>
+
+        <div class="clue clue3">
+          😴
+        </div>
+
+        <div class="clue clue4">
+          🦆
+        </div>
+
+        <button class="real-clue" id="real-clue">
+          📁
+        </button>
+
+        <div class="flashlight" id="flashlight"></div>
+
+      </div>
+
+      <div class="search-status" id="search-status">
+        CLUES FOUND: <b>0 / 5</b>
+      </div>
+
+      <button
+        class="primary hidden"
+        id="search-next"
+      >
+        FOLLOW THE CLUE
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         TWIST
+    ========================== -->
+
+    <section class="screen" id="screen-twist">
+
+      <div class="topbar">
+        <span>CASE UPDATE</span>
+        <span>05 / 06</span>
+      </div>
+
+      <div class="twist">
+
+        <div class="warning">
+          NEW THEORY
+        </div>
+
+        <div class="big-question">
+          ?
+        </div>
+
+        <h2>
+          THE MOOD<br>
+          <span>WASN'T STOLEN.</span>
+        </h2>
+
+        <p>
+          It escaped.
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="small">
+          We need to bring it back.
+        </p>
+
+      </div>
+
+      <button class="primary" data-next="games">
+        START OPERATION: MOOD RECOVERY
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         MINI GAMES
+    ========================== -->
+
+    <section class="screen" id="screen-games">
+
+      <div class="topbar">
+        <span>OPERATION: RECOVERY</span>
+        <span>06 / 06</span>
+      </div>
+
+      <div class="meter-wrap">
+
+        <div>
+          <span>MOOD RECOVERY</span>
+          <b id="mood-value">0%</b>
+        </div>
+
+        <div class="meter">
+          <i id="mood-meter"></i>
+        </div>
+
+      </div>
+
+
+      <!-- GAME 1 -->
+
+      <div class="game active-game" id="game-catch">
+
+        <div class="game-label">
+          MINI GAME 01
+        </div>
+
+        <h2>
+          CATCH<br>
+          <span>THE MOOD</span>
+        </h2>
+
+        <p>
+          Tap the good things. Avoid the overthinking.
+        </p>
+
+        <div
+          class="catch-zone"
+          id="catch-zone"
+        ></div>
+
+        <p
+          class="score"
+          id="catch-score"
+        >
+          0 / 8
+        </p>
+
+      </div>
+
+
+      <!-- GAME 2 -->
+
+      <div class="game" id="game-button">
+
+        <div class="game-label">
+          MINI GAME 02
+        </div>
+
+        <h2>
+          DON'T<br>
+          <span>PRESS THIS</span>
+        </h2>
+
+        <p>
+          Seriously. Don't.
+        </p>
+
+        <div class="button-stage">
+
+          <button id="dont-button">
+            DO NOT PRESS
+          </button>
+
+        </div>
+
+        <div
+          id="button-message"
+          class="button-message"
+        ></div>
+
+      </div>
+
+
+      <!-- GAME 3 -->
+
+      <div class="game" id="game-generator">
+
+        <div class="game-label">
+          MINI GAME 03
+        </div>
+
+        <h2>
+          MOOD<br>
+          <span>GENERATOR</span>
+        </h2>
+
+        <p>
+          Choose ingredients. Reconstruct the mood.
+        </p>
+
+        <div class="levers">
+
+          <button data-ingredient="music">
+            🎧
+            <span>Music</span>
+          </button>
+
+          <button data-ingredient="food">
+            🍟
+            <span>Food</span>
+          </button>
+
+          <button data-ingredient="chaos">
+            🤪
+            <span>Chaos</span>
+          </button>
+
+          <button data-ingredient="sleep">
+            😴
+            <span>Sleep</span>
+          </button>
+
+        </div>
+
+        <div class="machine">
+
+          <div class="machine-light"></div>
+
+          <b id="machine-status">
+            WAITING FOR INPUT
+          </b>
+
+          <small id="machine-result">
+            Select 2 ingredients.
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <button
+        class="primary hidden"
+        id="finish-games"
+      >
+        CONTINUE
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         FINAL
+    ========================== -->
+
+    <section class="screen" id="screen-final">
+
+      <div class="final-stars"></div>
+
+      <div class="case-closed">
+        CASE CLOSED
+      </div>
+
+      <div class="check">
+        ✓
+      </div>
+
+      <h1>
+        THE MISSING MOOD<br>
+        <span>HAS BEEN FOUND.</span>
+      </h1>
+
+      <p class="final-line">
+        Location:
+        <b>Right here.</b>
+      </p>
+
+      <div class="final-note">
+
+        <p>
+          No questions.
+        </p>
+
+        <p>
+          No explanations.
+        </p>
+
+        <p>
+          Just go enjoy your evening. ❤️
+        </p>
+
+      </div>
+
+      <button
+        class="secondary"
+        id="secret-case"
+      >
+        WAIT... THERE'S MORE
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         SECRET CASE
+    ========================== -->
+
+    <section class="screen" id="screen-secret">
+
+      <div class="secret-file">
+
+        <div class="classified">
+          CASE FILE #0817-B
+        </div>
+
+        <h2>
+          WHO CAUSED<br>
+          <span>ALL THIS?</span>
+        </h2>
+
+        <div class="suspect-photo">
+          😶‍🌫️
+        </div>
+
+        <p>
+          <label>PRIMARY SUSPECT</label>
+          <br>
+          <b>HUSSEIN</b>
+        </p>
+
+        <p>
+          <label>REASON</label>
+          <br>
+          CLASSIFIED
+        </p>
+
+        <div class="secret-buttons">
+
+          <button
+            class="primary"
+            id="arrest"
+          >
+            🚨 ARREST HIM
+          </button>
+
+          <button
+            class="secondary"
+            id="release"
+          >
+            🕊️ LET HIM GO
+          </button>
+
+        </div>
+
+        <div id="secret-result"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         ARREST BRANCH
+    ========================== -->
+
+    <section class="screen branch-screen" id="screen-arrest">
+
+      <div class="branch-top">
+        <span>CASE FILE #0817-B</span>
+        <span>ARREST DIVISION</span>
+      </div>
+
+      <div class="arrest-animation">
+        🚨
+      </div>
+
+      <div class="branch-label">
+        ARREST CONFIRMED
+      </div>
+
+      <h1>
+        WAIT...
+      </h1>
+
+      <p class="branch-text">
+        Something doesn't add up.
+      </p>
+
+      <button
+        class="primary"
+        id="arrest-evidence"
+      >
+        CHECK NEW EVIDENCE
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         ARREST EVIDENCE
+    ========================== -->
+
+    <section class="screen branch-screen" id="screen-arrest-evidence">
+
+      <div class="branch-label">
+        NEW EVIDENCE FOUND
+      </div>
+
+      <div class="evidence-big">
+        📁
+      </div>
+
+      <h2>
+        HUSSEIN<br>
+        <span>IS NOT THE CULPRIT.</span>
+      </h2>
+
+      <p class="branch-text">
+        He was actually trying to find your mood.
+      </p>
+
+      <div class="evidence-card">
+
+        <div>
+          CASE STATUS
+        </div>
+
+        <b>
+          MISUNDERSTANDING
+        </b>
+
+        <small>
+          The suspect's intentions were not malicious.
+        </small>
+
+      </div>
+
+      <button
+        class="primary"
+        id="arrest-reveal"
+      >
+        OPEN FINAL REPORT
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         ARREST COMFORT
+    ========================== -->
+
+    <section class="screen comfort-screen" id="screen-arrest-reveal">
+
+      <div class="soft-symbol">
+        ♡
+      </div>
+
+      <div class="branch-label">
+        FINAL REPORT
+      </div>
+
+      <h2>
+        YOU DON'T HAVE<br>
+        <span>TO BE OKAY.</span>
+      </h2>
+
+      <div class="comfort-text">
+
+        <p>
+          You don't have to explain everything.
+        </p>
+
+        <p>
+          You don't have to be okay every second.
+        </p>
+
+        <p>
+          And you don't have to carry everything alone.
+        </p>
+
+      </div>
+
+      <div class="comfort-divider"></div>
+
+      <div class="safe-message">
+
+        <strong>
+          YOUR MOOD IS SAFE.
+        </strong>
+
+        <strong>
+          YOU ARE SAFE.
+        </strong>
+
+        <strong>
+          AND SOMEONE IS STILL HERE. ❤️
+        </strong>
+
+      </div>
+
+      <button
+        class="primary"
+        id="open-last-file"
+      >
+        OPEN THE LAST FILE
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         ARREST LAST FILE
+    ========================== -->
+
+    <section class="screen last-file-screen" id="screen-last-file">
+
+      <div class="last-file">
+
+        <div class="classified">
+          FILE #0817-F // PERSONAL
+        </div>
+
+        <div class="file-mark">
+          ♥
+        </div>
+
+        <h2>
+          ONE LAST<br>
+          <span>THING.</span>
+        </h2>
+
+        <div class="last-message">
+
+          <p>
+            Whatever happened today
+            doesn't have to stay with you tonight.
+          </p>
+
+          <p>
+            Take a breath.
+          </p>
+
+          <p>
+            Put the case down.
+          </p>
+
+          <p>
+            You don't have to solve everything
+            right now.
+          </p>
+
+        </div>
+
+        <div class="goodnight">
+          Goodnight, Shaila. ❤️
+        </div>
+
+        <button
+          class="secondary"
+          id="final-hug"
+        >
+          CASE CLOSED FOR REAL
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         LET HIM GO BRANCH
+    ========================== -->
+
+    <section class="screen release-screen" id="screen-release">
+
+      <div class="release-symbol">
+        🕊️
+      </div>
+
+      <div class="branch-label">
+        RELEASE APPROVED
+      </div>
+
+      <h2>
+        HUSSEIN<br>
+        <span>IS FREE.</span>
+      </h2>
+
+      <p class="branch-text">
+        But...
+      </p>
+
+      <div class="glitch-box">
+        CASE STATUS: <b>NOT CLOSED</b>
+      </div>
+
+      <p class="release-description">
+        The investigation continues.
+      </p>
+
+      <button
+        class="primary"
+        id="follow-signal"
+      >
+        FOLLOW THE SIGNAL
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         RELEASE SECRET
+    ========================== -->
+
+    <section class="screen signal-screen" id="screen-signal">
+
+      <div class="signal">
+        ◉
+      </div>
+
+      <div class="branch-label">
+        SIGNAL DETECTED
+      </div>
+
+      <h2>
+        THE MOOD<br>
+        <span>WAS NEVER MISSING.</span>
+      </h2>
+
+      <p class="signal-text">
+        It was just waiting for the right person to find it.
+      </p>
+
+      <div class="signal-line"></div>
+
+      <p class="signal-small">
+        And apparently...
+        someone was looking.
+      </p>
+
+      <button
+        class="primary"
+        id="signal-end"
+      >
+        END THE INVESTIGATION
+        <span>→</span>
+      </button>
+
+    </section>
+
+
+    <!-- =========================
+         RELEASE FINAL
+    ========================== -->
+
+    <section class="screen release-final" id="screen-release-final">
+
+      <div class="final-stars"></div>
+
+      <div class="soft-symbol">
+        ✨
+      </div>
+
+      <h1>
+        YOU FOUND<br>
+        <span>THE MOOD.</span>
+      </h1>
+
+      <div class="release-final-text">
+
+        <p>
+          Maybe nothing needed to be fixed.
+        </p>
+
+        <p>
+          Maybe it just needed
+          someone to stay.
+        </p>
+
+      </div>
+
+      <div class="heart">
+        ❤️
+      </div>
+
+      <p class="tiny-final">
+        CASE #0817 — CLOSED
+      </p>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
